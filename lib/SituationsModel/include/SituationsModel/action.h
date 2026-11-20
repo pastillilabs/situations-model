@@ -95,7 +95,7 @@ signals:
     // Methods
     void reqCommit(const QJsonObject& payload);
     void reqEdit(bool edit);
-    void reqInitialize();
+    void reqExecute();
 
 private:
     QString mUid;
