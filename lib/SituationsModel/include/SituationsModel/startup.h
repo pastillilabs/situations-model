@@ -53,6 +53,7 @@ signals:
     // Methods
     void reqSetDateTime(const QDateTime& datTime);
     void reqSetType(Model::Startup::Type type);
+    void reqExecute();
 
 private:
     ActionGroupList* mActionGroups{nullptr};
