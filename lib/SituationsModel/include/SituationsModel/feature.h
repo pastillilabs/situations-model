@@ -38,6 +38,7 @@ class MODEL_SHARED_EXPORT Feature : public QObject {
     Q_PROPERTY(QString signature READ signature WRITE setSignature NOTIFY signatureChanged)
     Q_PROPERTY(QDateTime removeDate READ removeDate WRITE setRemoveDate NOTIFY removeDateChanged)
     Q_PROPERTY(bool installed READ isInstalled WRITE setInstalled NOTIFY installedChanged)
+    Q_PROPERTY(bool stateful READ isStateful WRITE setStateful NOTIFY statefulChanged)
     Q_PROPERTY(Plugin* plugin READ plugin NOTIFY pluginChanged)
 
     Q_PROPERTY(QPluginLoader* pluginLoader READ pluginLoader NOTIFY pluginLoaderChanged STORED false)
@@ -108,6 +109,9 @@ public:
     bool isInstalled() const;
     void setInstalled(bool installed);
 
+    bool isStateful() const;
+    void setStateful(bool stateful);
+
     Plugin* plugin() const;
     void setPlugin(Plugin* plugin);
 
@@ -135,6 +139,7 @@ signals:
     void signatureChanged(const QString& signature);
     void removeDateChanged(const QDateTime& removeDate);
     void installedChanged(bool installed);
+    void statefulChanged(bool stateful);
     void pluginChanged(Model::Plugin* plugin);
 
     void pluginLoaderChanged(QPluginLoader* pluginLoader);
@@ -156,6 +161,7 @@ private:
     QString mSignature;
     QDateTime mRemoveDate;
     bool mInstalled{false};
+    bool mStateful{false};
     Plugin* mPlugin{nullptr};
 
     QPluginLoader* mPluginLoader{nullptr};

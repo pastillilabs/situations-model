@@ -77,6 +77,7 @@ QJsonObject Feature::toJson(bool persistent) const {
     else {
         return {
             {QLatin1String("name"), mName},
+            {QLatin1String("stateful"), mStateful},
             {QLatin1String("plugin"), mPlugin ? mPlugin->toJson(persistent) : QJsonObject()}
         };
     }
@@ -116,10 +117,14 @@ void Feature::fromJson(const QJsonObject& jsonObject, bool persistent) {
     }
     else {
         const QJsonValue purchaseState = jsonObject.value(QLatin1String("purchaseState"));
+        const QJsonValue stateful = jsonObject.value(QLatin1String("stateful"));
         const QJsonValue plugin = jsonObject.value(QLatin1String("plugin"));
 
         if(!purchaseState.isUndefined()) {
             setPurchaseState(static_cast<PurchaseState>(purchaseState.toInt()));
+        }
+        if(!stateful.isUndefined()) {
+            setStateful(stateful.toBool());
         }
         if(!plugin.isUndefined() && mPlugin) {
             mPlugin->fromJson(plugin.toObject(), persistent);
@@ -255,6 +260,17 @@ void Feature::setInstalled(bool installed) {
     if(installed != mInstalled) {
         mInstalled = installed;
         emit installedChanged(installed);
+    }
+}
+
+bool Feature::isStateful() const {
+    return mStateful;
+}
+
+void Feature::setStateful(bool stateful) {
+    if(stateful != mStateful) {
+        mStateful = stateful;
+        emit statefulChanged(stateful);
     }
 }
 

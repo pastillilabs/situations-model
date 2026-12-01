@@ -149,6 +149,7 @@ int FeatureList::indexOfBase(const QString& base) const {
 
 void FeatureList::add(const QString& name,
                       const Feature::TypeFlags& typeFlags,
+                      bool stateful,
                       const VersionLimits& actionLimits,
                       const VersionLimits& conditionLimits,
                       const QStringList& packages,
@@ -157,6 +158,7 @@ void FeatureList::add(const QString& name,
         Feature* feature = new Feature(this);
         feature->setName(name);
         feature->setTypeFlags(typeFlags);
+        feature->setStateful(stateful);
         feature->setActionLimits(actionLimits);
         feature->setConditionLimits(conditionLimits);
         feature->setPackages(packages);

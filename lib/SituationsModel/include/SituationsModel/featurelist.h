@@ -58,6 +58,7 @@ public:
     int indexOfBase(const QString& base) const;
     void add(const QString& name,
              const Feature::TypeFlags& typeFlags,
+             bool stateful = true,
              const VersionLimits& actionLimits = {},
              const VersionLimits& conditionLimits = {},
              const QStringList& packages = {},
