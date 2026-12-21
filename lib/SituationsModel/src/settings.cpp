@@ -103,4 +103,12 @@ void Settings::setLocale(const QString& locale) {
     }
 }
 
+void Settings::reset() {
+    setEnabled(false);
+    setLogging(false);
+    setNotifications(false);
+    setTheme(Theme::ThemeSystem);
+    setLocale(QString());
+}
+
 } // namespace Model

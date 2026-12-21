@@ -63,6 +63,7 @@ public:
              const VersionLimits& conditionLimits = {},
              const QStringList& packages = {},
              const QString& base = {});
+    void reset();
 
     const QStringList& installed() const;
     const QStringList& purchased() const;

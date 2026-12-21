@@ -3,39 +3,7 @@
 namespace Model {
 
 Platform::Platform(QObject* parent)
-    : QObject(parent)
-    , mContacts(new ContactList(this))
-    , mPackages(new PackageList(this)) {}
-
-ContactList* Platform::contacts() const {
-    return mContacts;
-}
-
-PackageList* Platform::packages() const {
-    return mPackages;
-}
-
-Platform::CallState Platform::callState() const {
-    return mCallState;
-}
-
-void Platform::setCallState(CallState callState) {
-    if(callState != mCallState) {
-        mCallState = callState;
-        emit callStateChanged(callState);
-    }
-}
-
-const QString& Platform::locale() const {
-    return mLocale;
-}
-
-void Platform::setLocale(const QString& locale) {
-    if(locale != mLocale) {
-        mLocale = locale;
-        emit localeChanged(locale);
-    }
-}
+    : QObject(parent) {}
 
 const QString& Platform::suPath() const {
     return mSuPath;
@@ -45,6 +13,17 @@ void Platform::setSuPath(const QString& suPath) {
     if(suPath != mSuPath) {
         mSuPath = suPath;
         emit suPathChanged(suPath);
+    }
+}
+
+uint Platform::userId() const {
+    return mUserId;
+}
+
+void Platform::setUserId(uint userId) {
+    if(userId != mUserId) {
+        mUserId = userId;
+        emit userIdChanged(userId);
     }
 }
 

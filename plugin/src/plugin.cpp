@@ -46,6 +46,7 @@ void Plugin::registerTypes([[maybe_unused]] const char* uri) {
     qmlRegisterType<Model::Settings>(uri, 1, 0, "Settings");
     qmlRegisterType<Model::Situation>(uri, 1, 0, "Situation");
     qmlRegisterType<Model::SituationList>(uri, 1, 0, "SituationList");
+    qmlRegisterType<Model::User>(uri, 1, 0, "User");
     qmlRegisterUncreatableType<Model::ActionProperties>(uri, 1, 0, "ActionProperties", QLatin1String("Cannot create ActionProperties instance."));
     qmlRegisterUncreatableType<Model::ConditionProperties>(uri, 1, 0, "ConditionProperties", QLatin1String("Cannot create ConditionProperties instance."));
     qmlRegisterUncreatableType<Model::VersionLimits>(uri, 1, 0, "VersionLimits", QLatin1String("Cannot create VersionLimits instance."));
@@ -61,9 +62,9 @@ void Plugin::registerTypes([[maybe_unused]] const char* uri) {
     qRegisterMetaType<Model::ConditionProperties>();
     qRegisterMetaType<Model::Feature::PurchaseState>();
     qRegisterMetaType<Model::Feature::TypeFlag>();
-    qRegisterMetaType<Model::Platform::CallState>();
     qRegisterMetaType<Model::Plugin::Category>();
     qRegisterMetaType<Model::Settings::Theme>();
     qRegisterMetaType<Model::Settings::Theme>();
+    qRegisterMetaType<Model::User::CallState>();
 #endif
 }

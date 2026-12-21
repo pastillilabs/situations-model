@@ -92,4 +92,11 @@ void Startup::setType(Type type) {
     }
 }
 
+void Startup::reset() {
+    mActionGroups->reset();
+
+    setDateTime(QDateTime());
+    setType(Type::TypeBoot);
+}
+
 } // namespace Model

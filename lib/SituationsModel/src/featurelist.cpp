@@ -171,6 +171,18 @@ void FeatureList::add(const QString& name,
     }
 }
 
+void FeatureList::reset() {
+    beginResetModel();
+    while(mContainer.count()) {
+        mContainer.takeAt(0).value(RoleFeature).value<Feature*>()->deleteLater();
+    }
+    endResetModel();
+
+    setVersionBuild(0);
+    setUpdating(false);
+    setUpdatingFailed(false);
+}
+
 const QStringList& FeatureList::installed() const {
     return mInstalled;
 }

@@ -54,6 +54,8 @@ public:
     const QString& locale() const;
     void setLocale(const QString& locale);
 
+    void reset();
+
 signals:
     void enabledChanged(bool enabled);
     void loggingChanged(bool logging);

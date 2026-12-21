@@ -79,6 +79,14 @@ void ActionGroupList::remove(const QString& name) {
     }
 }
 
+void ActionGroupList::reset() {
+    beginResetModel();
+    while(mContainer.count()) {
+        mContainer.takeAt(0).value(RoleGroup).value<ActionGroup*>()->deleteLater();
+    }
+    endResetModel();
+}
+
 int ActionGroupList::indexOfName(const QString& name) const {
     const auto it = std::find_if(std::cbegin(mContainer), std::cend(mContainer), [name](const Item& item){
         return item.value(RoleGroup).value<ActionGroup*>()->name() == name;

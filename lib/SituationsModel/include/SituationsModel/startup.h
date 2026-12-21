@@ -46,6 +46,8 @@ public:
     Type type() const;
     void setType(Type type);
 
+    void reset();
+
 signals:
     void dateTimeChanged(const QDateTime& dateTime);
     void typeChanged(Model::Startup::Type type);

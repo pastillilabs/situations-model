@@ -20,7 +20,8 @@ Root::Root(QObject* parent)
     , mPlatform(new Platform(this))
     , mSettings(new Settings(this))
     , mSituations(new SituationList(this))
-    , mStartup(new Startup(this)) {
+    , mStartup(new Startup(this))
+    , mUser(new User(this)) {
     root = this;
 
     Xylitol::registerGadget<ActionProperties>();
@@ -86,6 +87,10 @@ Startup* Root::startup() const {
     return mStartup;
 }
 
+User* Root::user() const {
+    return mUser;
+}
+
 bool Root::isImporting() const {
     return mImporting;
 }
@@ -117,6 +122,18 @@ void Root::setBuild(int build) {
         mBuild = build;
         emit buildChanged(build);
     }
+}
+
+void Root::resetUser() {
+    mFeatures->reset();
+    mSettings->reset();
+    mSituations->reset();
+    mStartup->reset();
+    mUser->reset();
+
+    setImporting(false);
+    setRestarting(false);
+    setBuild(0);
 }
 
 } // namespace Model

@@ -8,6 +8,7 @@
 #include <SituationsModel/settings.h>
 #include <SituationsModel/situationlist.h>
 #include <SituationsModel/startup.h>
+#include <SituationsModel/user.h>
 
 #include <QJsonObject>
 #include <QObject>
@@ -32,6 +33,7 @@ class MODEL_SHARED_EXPORT Root : public QObject {
     Q_PROPERTY(Settings* settings READ settings CONSTANT)
     Q_PROPERTY(SituationList* situations READ situations CONSTANT)
     Q_PROPERTY(Startup* startup READ startup CONSTANT)
+    Q_PROPERTY(User* user READ user CONSTANT)
     Q_PROPERTY(bool importing READ isImporting WRITE setImporting NOTIFY importingChanged)
     Q_PROPERTY(bool restarting READ isRestarting WRITE setRestarting NOTIFY restartingChanged)
     Q_PROPERTY(int build READ build WRITE setBuild NOTIFY buildChanged)
@@ -46,6 +48,7 @@ public:
     QJsonObject toJson(bool persistent) const;
     void fromJson(const QJsonObject& jsonObject, bool persistent, const SituationList::Initializer& situationInitializer);
 
+    User* user() const;
     FeatureList* features() const;
     Platform* platform() const;
     Settings* settings() const;
@@ -60,6 +63,8 @@ public:
 
     int build() const;
     void setBuild(int build);
+
+    void resetUser();
 
 signals:
     void importingChanged(bool importing);
@@ -79,6 +84,7 @@ private:
     Settings* mSettings{nullptr};
     SituationList* mSituations{nullptr};
     Startup* mStartup{nullptr};
+    User* mUser{nullptr};
 
     bool mImporting{false};
     bool mRestarting{false};

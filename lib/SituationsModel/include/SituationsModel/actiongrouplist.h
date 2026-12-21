@@ -42,6 +42,7 @@ public:
 
     void add(const QString& name, int priority);
     void remove(const QString& name);
+    void reset();
     int indexOfName(const QString& name) const;
 
     Q_INVOKABLE Model::ActionGroup* findByName(const QString& name) const;
